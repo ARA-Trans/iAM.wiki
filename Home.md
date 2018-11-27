@@ -1,3 +1,7 @@
+Important notes:
+
+* When creating tables, you MUST create a primary key.  EF will not let you edit/add data to tables otherwise
+
 Useful links:
 
 * Budget burn rate at: Public Folders ‎> Transportation Sector Reports ‎> Project Management‬ > Hours by Day
