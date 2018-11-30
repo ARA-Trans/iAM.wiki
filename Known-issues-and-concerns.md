@@ -3,7 +3,7 @@
 * At some point try to use `a la carte Vuetify` to save space.
 
 ## Babel polyfill
-* Because `babel polyfill` has been applied on node_modules folder, it takes extra around 80 kb of space.
+* Because `babel polyfill` has been applied on `node_modules` folder, it takes extra around 80 kb of space.
 * Try to figure out a way to use polyfills only for the required module.
 
 ## Axios
