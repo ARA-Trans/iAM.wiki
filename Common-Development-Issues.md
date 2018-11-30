@@ -15,7 +15,12 @@ and import `import '@babel/polyfill'` in main.ts or main.js file.
 * The above mentioned steps tells Babel to compile the ES6 code present in node_modules folder.
 - Note: Because we are using Vue-Cli 3, we did not install `babel-polyfill` (It comes with Vue-Cli 3)
 - For any older version of Vue-Cli first install `npm install babel-polyfill --save` and then configure `babel.config.js` and `main.ts/main/js` file.
-`<configuration>
+
+## Vue router does not work in IIS
+* Because vue uses virtual paths, IIS cannot resolve them and throws `404 resource not found` error.
+* To fix this, add `https://www.iis.net/downloads/microsoft/url-rewrite` on the computer where IIS is installed.
+* Then in the root folder add a web.config file with following code:
+* `<configuration>
   <system.webServer>
     <rewrite>
       <rules>
@@ -38,9 +43,5 @@ and import `import '@babel/polyfill'` in main.ts or main.js file.
       <modules runAllManagedModulesForAllRequests="true"/>
   </system.webServer>
 </configuration>`
-## Vue router does not work in IIS
-* Because vue uses virtual paths, IIS cannot resolve them and throws `404 resource not found` error.
-* To fix this, add `https://www.iis.net/downloads/microsoft/url-rewrite` on the computer where IIS is installed.
-* Then in the root folder add a web.config file with following code:
+* This will tell IIS that whenever it encounters an unknown url, redirect to `index.html` and this will in turn load up the `Vuejs` application and the `vuejs` application knows how to resolve the routes.
 
-* This will tell IIS that whenever it encounters an unknown url, redirect to `index.html` and this will in turn load up the `Vuejs` application and the vuejs application knows how to resolve the routes.
