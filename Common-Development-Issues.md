@@ -45,3 +45,10 @@ and import `import '@babel/polyfill'` in main.ts or main.js file.
 </configuration>`
 * This will tell IIS that whenever it encounters an unknown url, redirect to `index.html` and this will in turn load up the `Vuejs` application and the `vuejs` application knows how to resolve the routes.
 
+## First time application load takes a long time
+* It happens because application pool warms up on the first call and `application_start()` takes time.
+* To solve this install 'Application Initialization' from `Window features`.
+Windows Features > Internet Information Services > World Wide Web Services > Application Development Features > Application Initialization
+* In the concerned application pool, set 'Start Mode' 'always running'. 
+* In the 'Advance Setting' of the website, set 'Preload Enabled' flag to 'true'.
+
