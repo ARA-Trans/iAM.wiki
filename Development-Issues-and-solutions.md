@@ -52,3 +52,5 @@ Windows Features > Internet Information Services > World Wide Web Services > App
 * In the concerned application pool, set 'Start Mode' 'always running'. 
 * In the 'Advance Setting' of the website, set 'Preload Enabled' flag to 'true'.
 
+## If Windows Authentication starts to throw error on development machine
+* Then delete `bin` and `obj` folders present in the Web API application. After this, rebuild the solution
