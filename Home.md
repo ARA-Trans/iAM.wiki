@@ -22,3 +22,6 @@ Regarding core-js issue:
   * uninstall current core-js version
   * run command 'npm install' (optional: remove package-lock.json & node_modules for clean install)
   * run command 'npm run build' to check that the install succeeded
+
+[Click here for Swaggerhub API documentation](https://app.swaggerhub.com/apis/ppatorno/iAM_Web_API/2.0.0-oas3)
+
