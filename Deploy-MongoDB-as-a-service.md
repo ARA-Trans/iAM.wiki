@@ -7,6 +7,52 @@
 * Create `data\db` folder under `C:\` drive. This is the default location of the database. It can be changed, but user has to give `--dbPath` command while creating the server.
 * open command prompt in admin mode and go to the path `C:\Program Files\MongoDB\Server\4.0\bin`
 * Now, run the following command - `mongod --logpath="C:\Program Files\MongoDB\Server\4.0\log\mongod.log" --install --serviceUser mongodb --replSet r1`
+* can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "C:\Program Files\MongoDB\Server\4.0\bin\mongod.cfg" --serviceUser mongodb --servicePassword BridgecareARA123 --replSet r1`
+* The config file can look something like this - 
+```
+# mongod.conf
+
+# for documentation of all options, see:
+#   http://docs.mongodb.org/manual/reference/configuration-options/
+
+# Where and how to store data.
+storage:
+  dbPath: C:\data\db
+  journal:
+    enabled: true
+#  engine:
+#  mmapv1:
+#  wiredTiger:
+
+# where to write logging data.
+systemLog:
+  destination: file
+  logAppend: true
+  path:  C:\Program Files\MongoDB\Server\4.0\log\mongod.log
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 127.0.0.1,40.121.5.125
+
+
+#processManagement:
+
+#security:
+
+#operationProfiling:
+
+#replication:
+
+#sharding:
+
+## Enterprise-Only Options:
+
+#auditLog:
+
+#snmp:
+```
+* This file is in yaml format. So, TABs for indentation will not work. Only spaces will work
 * In the above command, the user is `mongodb`, `logpath` is required and `--replSet` is to start the service as a replica set.
 * Now open task manager as an admin -> go to Services Tab and search for MongoDb.
 * Right click on MongoDb and select `open services`. A new window will open. Search for MongoDB and double click.
