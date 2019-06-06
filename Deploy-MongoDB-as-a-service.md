@@ -7,7 +7,7 @@
 * Create `data\db` folder under `C:\` drive. This is the default location of the database. It can be changed, but user has to give `--dbPath` command while creating the server.
 * open command prompt in admin mode and go to the path `C:\Program Files\MongoDB\Server\4.0\bin`
 * Now, run the following command - `mongod --logpath="C:\Program Files\MongoDB\Server\4.0\log\mongod.log" --install --serviceUser mongodb --replSet r1`
-* can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "C:\Program Files\MongoDB\Server\4.0\bin\mongod.cfg" --serviceUser mongodb --servicePassword BridgecareARA123 --replSet r1`
+* can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "C:\Program Files\MongoDB\Server\4.0\bin\mongod.cfg" --serviceUser mongodb --servicePassword mypassword --replSet r1`
 * The config file can look something like this - 
 ```
 # mongod.conf
