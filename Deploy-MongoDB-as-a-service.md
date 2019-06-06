@@ -4,6 +4,7 @@
 * Finish the installation
 * Go to the path where MongoDb has been installed mostly under `C:\Program Files\MongoDB\Server\4.0`
 * In the above mentioned directory, create `log` folder and `data` folder
+* Create `data\db` folder under `C:\` drive. This is the default location of the database. It can be changed, but user has to give `--dbPath` command while creating the server.
 * open command prompt in admin mode and go to the path `C:\Program Files\MongoDB\Server\4.0\bin`
 * Now, run the following command - `mongod --logpath="C:\Program Files\MongoDB\Server\4.0\log\mongod.log" --install --serviceUser mongodb --replSet r1`
 * In the above command, the user is `mongodb`, `logpath` is required and `--replSet` is to start the service as a replica set.
