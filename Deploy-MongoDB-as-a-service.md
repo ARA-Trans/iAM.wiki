@@ -33,7 +33,7 @@ systemLog:
 # network interfaces
 net:
   port: 27017
-  bindIp: 127.0.0.1,40.121.5.125
+  bindIp: 127.0.0.1
 
 
 #processManagement:
