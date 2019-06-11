@@ -1,7 +1,7 @@
 ## Installing Mongodb as a service (in a replica set mode) on the server
 * download the msi file
 * Install mongodb, follow the instructions, but deselect `Install as a service` checkbox. We ll do it manually
-* Finish the installation
+* Finish the installation. Do not install `Mongo compass`
 * Go to the path where MongoDb has been installed mostly under `C:\Program Files\MongoDB\Server\4.0`
 * In the above mentioned directory, create `log` folder and `data` folder
 * Create `data\db` folder under `C:\` drive. This is the default location of the database. It can be changed, but user has to give `--dbPath` command while creating the server.
