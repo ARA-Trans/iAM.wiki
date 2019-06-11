@@ -46,7 +46,7 @@
             </rules>
         </rewrite>
 		
-		<iisnode node_env="production" nodeProcessCommandLine="C:\Program Files\nodejs\node.exe />
+		<iisnode node_env="production" nodeProcessCommandLine="C:\Program Files\nodejs\node.exe" />
 
     </system.webServer>
 </configuration>
