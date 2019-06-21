@@ -54,3 +54,13 @@ Windows Features > Internet Information Services > World Wide Web Services > App
 
 ## If Windows Authentication starts to throw error on development machine
 * Then delete `bin` and `obj` folders present in the Web API application. After this, rebuild the solution
+
+## C# Web APIs are not working on IIS. But they are running fine on localhost
+
+* turn on customError in web.config file to see the detailed errors coming from the web API
+```
+<system.web>
+    <customErrors mode="Off"/>
+  </system.web>
+```
+* If the error is of some missing dll, use this link `https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/how-to-enable-and-disable-automatic-binding-redirection` to turn on `Enable automatic binding redirects` for a web application.
