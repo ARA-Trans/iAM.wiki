@@ -64,3 +64,6 @@ Windows Features > Internet Information Services > World Wide Web Services > App
   </system.web>
 ```
 * If the error is of some missing dll, use this link `https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/how-to-enable-and-disable-automatic-binding-redirection` to turn on `Enable automatic binding redirects` for a web application.
+
+# Windows Authentication
+* For windows authentication to work, Enable `Windows Authentication` for Default Web Site and for the ClientApp
