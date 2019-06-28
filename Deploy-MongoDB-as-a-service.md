@@ -1,13 +1,13 @@
 ## Installing Mongodb as a service (in a replica set mode) on the server
-* download the msi file
+* Download the msi file
 * Install mongodb, follow the instructions, but deselect `Install as a service` checkbox. We ll do it manually
 * Finish the installation. Do not install `Mongo compass`
 * Go to the path where MongoDb has been installed mostly under `C:\Program Files\MongoDB\Server\4.0`
 * In the above mentioned directory, create `log` folder and `data` folder
 * Create `data\db` folder under `C:\` drive. This is the default location of the database. It can be changed, but user has to give `--dbPath` command while creating the server.
-* open command prompt in admin mode and go to the path `C:\Program Files\MongoDB\Server\4.0\bin`
+* Open command prompt in admin mode and go to the path `C:\Program Files\MongoDB\Server\4.0\bin`
 * Now, run the following command - `mongod --logpath="C:\Program Files\MongoDB\Server\4.0\log\mongod.log" --install --serviceUser mongodb --replSet r1`
-* can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "C:\Program Files\MongoDB\Server\4.0\bin\mongod.cfg" --serviceUser mongodb --servicePassword mypassword --replSet r1`
+* You can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "C:\Program Files\MongoDB\Server\4.0\bin\mongod.cfg" --serviceUser mongodb --servicePassword mypassword --replSet r1`
 * The config file can look something like this - 
 ```
 # mongod.conf
@@ -58,7 +58,7 @@ net:
 * Right click on MongoDb and select `open services`. A new window will open. Search for MongoDB and double click.
 * A pop-up will open. Click on `Log On` Tab. Select `Local System account`.
 * Now start the service.
-* The MongoDB as a service is running now.
+* The MongoDB as a service is now running.
 * You can check that by heading back to the command prompt. Under the path `C:\Program Files\MongoDB\Server\4.0\bin`. Run `mongo`
 * This will open up a mongo shell
 
