@@ -13,12 +13,14 @@
 ## Setting up website for node js
 
 * Open IIS and create a new Website
-* Give it a name, application pool and point it to the Node js project directory
+* Give it a name, and add sn application pool for it. Point the website to the Nodejs project directory
+* Go to application pool settings and select “No Managed Code” and “Classic” from the settings
 * Select a port over either http or https
 * Give `Host Name`. Example - `iisnode.local`
 * Go to the path `C:\Windows\System32\drivers\etc` and open `hosts` file
 * At the bottom of the file add `127.0.0.1        iisnode.local`
 * Run the Website. It should work.
+* If you are providing a DNS name, then there is no need to edit the `hosts` file.
 
 ## Some potential errors
 
