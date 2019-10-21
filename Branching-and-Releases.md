@@ -71,7 +71,7 @@ An attempt at a pseudo-regex for this format: `vX.Y.Z(-(hotfix|preview).N)?`
 
 Note that this format is strict. No other label components or literals are allowed without team consultation and good justification.
 
-Clarifying terminology: PMED's "major" version number is semver's minor version number (the Y in X.Y.Z).
+Clarifying terminology: "major" version number is semver's minor version number (the Y in X.Y.Z).
 
 ## Prefixes and suffixes for branch names
 
