@@ -8,6 +8,7 @@
 * Open command prompt in admin mode and go to the path `C:\Program Files\MongoDB\Server\4.0\bin`
 * Now, run the following command - `mongod --logpath="C:\Program Files\MongoDB\Server\4.0\log\mongod.log" --install --serviceUser mongodb --replSet r1`
 * You can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "C:\Program Files\MongoDB\Server\4.0\bin\mongod.cfg" --serviceUser mongodb --servicePassword mypassword --replSet r1`
+* After running the above command, you can check mongo service with `sc qc mongodb` utility
 * The config file can look something like this - 
 ```
 # mongod.conf
