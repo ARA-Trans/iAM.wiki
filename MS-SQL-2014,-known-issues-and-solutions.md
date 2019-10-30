@@ -8,3 +8,4 @@
 
 * In PennDot_Report_A table, the columns DECK, SUP, SUB, CULV has blank ('') value in it. It was only for one row. We have added the value 'N' inside it to make it work
 * In PennDot_Report_A table, the columns DECK, SUP, SUB, CULV has '_' value in it. We have added the value 'N' inside it to make it work
+* Changed the View DECK_AREA -> added a where clause `Where DECK_AREA <> '--'`
