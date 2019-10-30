@@ -7,3 +7,4 @@
 * In PennDot_Report_A table, INSPDATE is ranging from 1970s to the current year. We have changed all the date before 1/1/2016 to 1/1/2016
 
 * In PennDot_Report_A table, the columns DECK, SUP, SUB, CULV has blank ('') value in it. It was only for one row. We have added the value 'N' inside it to make it work
+* In PennDot_Report_A table, the columns DECK, SUP, SUB, CULV has '_' value in it. We have added the value 'N' inside it to make it work
