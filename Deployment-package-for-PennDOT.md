@@ -52,12 +52,12 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
 * So delete any other database mostly there will be `admin` db, delete that folder
 * Now, on PennDOT server, run `mongodump`
 * This will be backup of their database. Ask them to take 'dump'folder out of `bin` and save it somewhere
-* Now send the `dump` folder which we have created on our server to PennDOT and ask them to copy it inside `Program Files\MongoDB\Server\4.0\bin`
-* Now on PennDOT machine open `cmd`as an Admin, navigate to `Program Files\MongoDB\Server\4.0\bin`
+* Send the `dump` folder which we have created on our server to PennDOT and ask them to copy it inside `Program Files\MongoDB\Server\4.0\bin`
+* On PennDOT machine open `cmd`as an Admin, navigate to `Program Files\MongoDB\Server\4.0\bin`
 * In that path run `mongorestore` command
 * It will restore the database.
 * Important note: This restore will append the data, it will not delete the existing data.
 * So, before restore, we can ask PennDOT to `remove all documents` from the `BridgeCare` database
-* We already have the backup of their data. So, there is no risk of loosing the data
+* We already have the backup of their data. So, there is no risk of loosing it
 * After restoring the MongoDB, empty `networks` collection and `scenarios` collection.
 * We will load them by clicking the buttons on the UI of scenario page. This way we will get the latest network and scenarios from MS SQL
