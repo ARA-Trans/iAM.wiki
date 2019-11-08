@@ -59,3 +59,5 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
 * Important note: This restore will append the data, it will not delete the existing data.
 * So, before restore, we can ask PennDOT to `remove all documents` from the `BridgeCare` database
 * We already have the backup of their data. So, there is no risk of loosing the data
+* After restoring the MongoDB, empty `networks` collection and `scenarios` collection.
+* We will load them by clicking the buttons on the UI of scenario page. This way we will get the latest network and scenarios from MS SQL
