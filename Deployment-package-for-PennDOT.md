@@ -34,6 +34,13 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
 * Run `npm run build-prod`
 * This will create a package for PennDOT production server.
 
+## For our deployment server
+```
+VUE_APP_URL = https://apis.iam-deploy.com
+VUE_APP_NODE_URL = https://node-apis.iam-deploy.com
+```
+* This is the required host for our iam-deploy site when we deploy to our demo server
+
 ## Some common errors
 * If no page is working correctly and PennDOT is getting 'Network Error'
 * Potential solution - Check the `bin` folder. Make sure `PCI` dlls are not there
