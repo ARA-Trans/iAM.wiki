@@ -17,12 +17,21 @@
 VUE_APP_URL = https://iam-bridgecare-apis.dev.penndot.gov
 VUE_APP_NODE_URL = https://iam-bridgecare-node.dev.penndot.gov
 ```
+* Go to the src/oidc-config.ts file of the Vuejs app
+* Change the fourth line to:
+```
+redirectUri: 'https://iam-bridgecare.dev.penndot.gov/Authentication/'
+```
 * Run `npm run build-prod`
 * This will be the vuejs app for PennDOT Dev server
 * Now, change the urls to 
 ```
 VUE_APP_URL = https://iam-bridgecare-apis.test.penndot.gov
 VUE_APP_NODE_URL = https://iam-bridgecare-node.test.penndot.gov
+```
+* Change the fourth line of oidc-config.ts to:
+```
+redirectUri: 'https://iam-bridgecare.test.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod` again
 * This will create a package for PennDOT `Test (SysT)`server
@@ -31,6 +40,10 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.test.penndot.gov
 VUE_APP_URL = https://iam-bridgecare-apis.penndot.gov
 VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
 ```
+* Change the fourth line of oidc-config.ts to:
+```
+redirectUri: 'https://iam-bridgecare.penndot.gov/Authentication/'
+```
 * Run `npm run build-prod`
 * This will create a package for PennDOT production server.
 
@@ -38,6 +51,10 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
 ```
 VUE_APP_URL = https://apis.iam-deploy.com
 VUE_APP_NODE_URL = https://node-apis.iam-deploy.com
+```
+The fourth line of oidc-config.ts should be:
+```
+redirectUri: 'https://iam-bridgecare.dev.penndot.gov/Authentication/'
 ```
 * This is the required host for our iam-deploy site when we deploy to our demo server
 
