@@ -10,7 +10,7 @@
   <add key="ESECBaseAddress" value="https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/"/>
   <add key="ESECClientID" value="37db8371-3f80-45d4-a4bd-48c080b2865a"/>
   <add key="ESECClientSecret" value="{Client Secret}"/>
-  <add key="ESECRedirect" value="https://bams.penndot.gov/Authentication/"/>
+  <add key="ESECRedirect" value="https://www.bams.penndot.gov/Authentication/"/>
 </ESECConfig>
 ```
 The client secret has been omitted for security.
@@ -60,7 +60,7 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
 * Change the third and fourth lines of oidc-config.js to:
 ```
 clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
-redirectUri: 'https://bams.penndot.gov/Authentication/'
+redirectUri: 'https://www.bams.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod`
 * This will create a package for PennDOT production server.
