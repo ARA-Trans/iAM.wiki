@@ -4,9 +4,23 @@
 * If PennDOT is deploying the C# application with PCI dlls, the website is not working. So, delete those from the `bin` folder.
 * We send 3 different packages of the C# application. For Dev, Stage and Prod. They are the same package, just create 3 copies and name them accordingly. 
 * Don't worry about the connection string. PennDOT take cares of that.
+* PennDOT will need an esec.config file with the following information:
+```
+<ESECConfig>
+  <add key="ESECBaseAddress" value="https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/"/>
+  <add key="ESECClientID" value="37db8371-3f80-45d4-a4bd-48c080b2865a"/>
+  <add key="ESECClientSecret" value="{Client Secret}"/>
+  <add key="ESECRedirect" value="https://bams.penndot.gov/Authentication/"/>
+</ESECConfig>
+```
+The client secret has been omitted for security.
 
 ## Creating a Nodejs Package
 * Take out `.vscode` and 'node_module' folder.
+* Modify the tenth line of the file authorization/authorizationConfig.js to:
+```
+clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
+```
 * Send the rest of the package to PennDOT.
 * For nodejs also, we will create 3 different folders with different names but all these will have the same code.
 
@@ -18,10 +32,12 @@ VUE_APP_URL = https://iam-bridgecare-apis.dev.penndot.gov
 VUE_APP_NODE_URL = https://iam-bridgecare-node.dev.penndot.gov
 ```
 * Go to the src/oidc-config.ts file of the Vuejs app
-* Change the fourth line to:
+* Change the third and fourth lines to:
 ```
+clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
 redirectUri: 'https://iam-bridgecare.dev.penndot.gov/Authentication/'
 ```
+
 * Run `npm run build-prod`
 * This will be the vuejs app for PennDOT Dev server
 * Now, change the urls to 
@@ -29,8 +45,9 @@ redirectUri: 'https://iam-bridgecare.dev.penndot.gov/Authentication/'
 VUE_APP_URL = https://iam-bridgecare-apis.test.penndot.gov
 VUE_APP_NODE_URL = https://iam-bridgecare-node.test.penndot.gov
 ```
-* Change the fourth line of oidc-config.ts to:
+* Change the third and fourth lines of oidc-config.js to:
 ```
+clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
 redirectUri: 'https://iam-bridgecare.test.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod` again
@@ -40,9 +57,10 @@ redirectUri: 'https://iam-bridgecare.test.penndot.gov/Authentication/'
 VUE_APP_URL = https://iam-bridgecare-apis.penndot.gov
 VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
 ```
-* Change the fourth line of oidc-config.ts to:
+* Change the third and fourth lines of oidc-config.js to:
 ```
-redirectUri: 'https://iam-bridgecare.penndot.gov/Authentication/'
+clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
+redirectUri: 'https://bams.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod`
 * This will create a package for PennDOT production server.
@@ -52,9 +70,10 @@ redirectUri: 'https://iam-bridgecare.penndot.gov/Authentication/'
 VUE_APP_URL = https://apis.iam-deploy.com
 VUE_APP_NODE_URL = https://node-apis.iam-deploy.com
 ```
-The fourth line of oidc-config.ts should be:
+* The third and fourth lines of oidc-config.js should be:
 ```
-redirectUri: 'https://iam-bridgecare.dev.penndot.gov/Authentication/'
+clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
+redirectUri: 'https://iam-deploy.com/Authentication/'
 ```
 * This is the required host for our iam-deploy site when we deploy to our demo server
 
