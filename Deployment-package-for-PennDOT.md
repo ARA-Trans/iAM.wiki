@@ -10,10 +10,14 @@
   <add key="ESECBaseAddress" value="https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/"/>
   <add key="ESECClientID" value="37db8371-3f80-45d4-a4bd-48c080b2865a"/>
   <add key="ESECClientSecret" value="{Client Secret}"/>
-  <add key="ESECRedirect" value="https://www.bams.penndot.gov/Authentication/"/>
+  <add key="ESECRedirect" value="{Redirect URI}"/>
 </ESECConfig>
 ```
 The client secret has been omitted for security.
+The redirect URI will be one of the following:
+For dev: https://www.bamsdev.penndot.gov/Authentication/
+For test: https://www.bamssystint.penndot.gov/Authentication/
+For prod: https://www.bams.penndot.gov/Authentication/
 
 ## Creating a Nodejs Package
 * Take out `.vscode` and 'node_module' folder.
@@ -35,7 +39,7 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.dev.penndot.gov
 * Change the third and fourth lines to:
 ```
 clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
-redirectUri: 'https://iam-bridgecare.dev.penndot.gov/Authentication/'
+redirectUri: 'https://www.bamsdev.penndot.gov/Authentication/'
 ```
 
 * Run `npm run build-prod`
@@ -48,7 +52,7 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.test.penndot.gov
 * Change the third and fourth lines of oidc-config.js to:
 ```
 clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
-redirectUri: 'https://iam-bridgecare.test.penndot.gov/Authentication/'
+redirectUri: 'https://www.bamssystint.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod` again
 * This will create a package for PennDOT `Test (SysT)`server
