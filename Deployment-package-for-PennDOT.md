@@ -15,8 +15,11 @@
 ```
 The client secret has been omitted for security.
 The redirect URI will be one of the following:
+
 For dev: https://www.bamsdev.penndot.gov/Authentication/
+
 For test: https://www.bamssystint.penndot.gov/Authentication/
+
 For prod: https://www.bams.penndot.gov/Authentication/
 
 ## Creating a Nodejs Package
