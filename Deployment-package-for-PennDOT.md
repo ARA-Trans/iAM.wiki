@@ -8,23 +8,33 @@
 ```
 <ESECConfig>
   <add key="ESECBaseAddress" value="https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/"/>
-  <add key="ESECClientID" value="37db8371-3f80-45d4-a4bd-48c080b2865a"/>
+  <add key="ESECClientID" value="{Client ID}"/>
   <add key="ESECClientSecret" value="{Client Secret}"/>
   <add key="ESECRedirect" value="{Redirect URI}"/>
 </ESECConfig>
 ```
 The client secret has been omitted for security.
+The client ID will be:
+
+For DEV and TEST: a56bb9d5-190d-4873-afea-0767d82dd91c
+
+For PROD: 37db8371-3f80-45d4-a4bd-48c080b2865a
+
 The redirect URI will be one of the following:
 
-For dev: https://www.bamsdev.penndot.gov/Authentication/
+For DEV: https://www.bamsdev.penndot.gov/Authentication/
 
-For test: https://www.bamssystint.penndot.gov/Authentication/
+For TEST: https://www.bamssyst.penndot.gov/Authentication/
 
-For prod: https://www.bams.penndot.gov/Authentication/
+For PROD: https://www.bams.penndot.gov/Authentication/
 
 ## Creating a Nodejs Package
 * Take out `.vscode` and 'node_module' folder.
-* Modify the tenth line of the file authorization/authorizationConfig.js to:
+* For the DEV and SYST builds, ensure that the tenth line of the file authorization/authorizationConfig.js is:
+```
+clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
+```
+* For the PROD build, modify the tenth line of the file authorization/authorizationConfig.js to:
 ```
 clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
 ```
@@ -41,7 +51,7 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.dev.penndot.gov
 * Go to the src/oidc-config.ts file of the Vuejs app
 * Change the third and fourth lines to:
 ```
-clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
+clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
 redirectUri: 'https://www.bamsdev.penndot.gov/Authentication/'
 ```
 
@@ -54,8 +64,8 @@ VUE_APP_NODE_URL = https://iam-bridgecare-node.test.penndot.gov
 ```
 * Change the third and fourth lines of oidc-config.js to:
 ```
-clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
-redirectUri: 'https://www.bamssystint.penndot.gov/Authentication/'
+clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
+redirectUri: 'https://www.bamssyst.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod` again
 * This will create a package for PennDOT `Test (SysT)`server
