@@ -80,3 +80,11 @@ db.createUser(
 )
 ```
 to create a user named `admin` for the database `BridgeCare`
+
+* TO connect to the mongodb on a remote network:
+* change bindIp: 0.0.0.0 - This means, the mongodb on the remote network is accepting connections from all of the IPs.
+* Instead of 0.0.0.0, we can specify which Ips it should listen to. The multiple ip addresses should be comma separated 
+* Once bindIP is changed, restart the service `net start mongodb`
+* Now, from another machine, which is not on the same network where MongoDB exists, open command shell
+* and navigate to `C:\Program Files\MongoDB\Server\4.0\bin>`
+* Now, enter the command `mongo -u <user_for_the_database> -p <password_to_access_database> 40.121.5.125:27017/<databaseName>`
