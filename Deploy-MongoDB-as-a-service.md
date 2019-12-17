@@ -67,7 +67,8 @@ net:
 
 * To add a user in MongoDb from shell: 
   * First open the shell by using command `mongo`
-  * Then use ```
+  * Then use
+```
 db.createUser(
 {
 ... user: "admin",
