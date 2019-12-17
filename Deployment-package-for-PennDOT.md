@@ -51,7 +51,7 @@ VUE_APP_NODE_URL = https://www.bamsdev.penndot.gov/node
 * Go to the src/oidc-config.ts file of the Vuejs app
 * Change the third and fourth lines to:
 ```
-clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
+clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c',
 redirectUri: 'https://www.bamsdev.penndot.gov/Authentication/'
 ```
 
@@ -64,7 +64,7 @@ VUE_APP_NODE_URL = https://www.bamssyst.penndot.gov/node
 ```
 * Change the third and fourth lines of oidc-config.js to:
 ```
-clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
+clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c',
 redirectUri: 'https://www.bamssyst.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod` again
@@ -76,7 +76,7 @@ VUE_APP_NODE_URL = https://www.bams.penndot.gov/node
 ```
 * Change the third and fourth lines of oidc-config.js to:
 ```
-clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
+clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a',
 redirectUri: 'https://www.bams.penndot.gov/Authentication/'
 ```
 * Run `npm run build-prod`
@@ -89,7 +89,7 @@ VUE_APP_NODE_URL = https://node-apis.iam-deploy.com
 ```
 * The third and fourth lines of oidc-config.js should be:
 ```
-clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
+clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c',
 redirectUri: 'https://iam-deploy.com/Authentication/'
 ```
 * This is the required host for our iam-deploy site when we deploy to our demo server
