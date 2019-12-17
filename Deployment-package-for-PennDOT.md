@@ -45,8 +45,8 @@ clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
 * Go to .env.production file of the Vuejs app
 * Change the urls to 
 ```
-VUE_APP_URL = https://iam-bridgecare-apis.dev.penndot.gov
-VUE_APP_NODE_URL = https://iam-bridgecare-node.dev.penndot.gov
+VUE_APP_URL = https://www.bamsdev.penndot.gov/apis
+VUE_APP_NODE_URL = https://www.bamsdev.penndot.gov/node
 ```
 * Go to the src/oidc-config.ts file of the Vuejs app
 * Change the third and fourth lines to:
@@ -59,8 +59,8 @@ redirectUri: 'https://www.bamsdev.penndot.gov/Authentication/'
 * This will be the vuejs app for PennDOT Dev server
 * Now, change the urls to 
 ```
-VUE_APP_URL = https://iam-bridgecare-apis.test.penndot.gov
-VUE_APP_NODE_URL = https://iam-bridgecare-node.test.penndot.gov
+VUE_APP_URL = https://www.bamssyst.penndot.gov/apis
+VUE_APP_NODE_URL = https://www.bamssyst.penndot.gov/node
 ```
 * Change the third and fourth lines of oidc-config.js to:
 ```
@@ -71,8 +71,8 @@ redirectUri: 'https://www.bamssyst.penndot.gov/Authentication/'
 * This will create a package for PennDOT `Test (SysT)`server
 * Change the urls again to 
 ```
-VUE_APP_URL = https://iam-bridgecare-apis.penndot.gov
-VUE_APP_NODE_URL = https://iam-bridgecare-node.penndot.gov
+VUE_APP_URL = https://www.bams.penndot.gov/apis
+VUE_APP_NODE_URL = https://www.bams.penndot.gov/node
 ```
 * Change the third and fourth lines of oidc-config.js to:
 ```
