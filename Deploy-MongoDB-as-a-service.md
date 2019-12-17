@@ -79,7 +79,6 @@ db.createUser(
 ... }
 )
 ```
-to create a user named `admin` for the database `BridgeCare`
 
 # Connect to the mongodb on a remote network:
 * change bindIp: 0.0.0.0 - This means, the mongodb on the remote network is accepting connections from all of the IPs.
