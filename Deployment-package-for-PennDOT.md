@@ -7,7 +7,7 @@
 * PennDOT will need an esec.config file with the following information:
 ```
 <ESECConfig>
-  <add key="ESECBaseAddress" value="https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/"/>
+  <add key="ESECBaseAddress" value=""/>
   <add key="ESECClientID" value="{Client ID}"/>
   <add key="ESECClientSecret" value="{Client Secret}"/>
   <add key="ESECRedirect" value="{Redirect URI}"/>
@@ -27,6 +27,12 @@ For DEV: https://www.bamsdev.penndot.gov/Authentication/
 For TEST: https://www.bamssyst.penndot.gov/Authentication/
 
 For PROD: https://www.bams.penndot.gov/Authentication/
+
+The base address will be:
+
+For DEV and TEST: https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/
+
+For PROD: https://oidcservices.penndot.gov/affwebservices/CASSO/oidc/BAMS
 
 ## Creating a Nodejs Package
 * Take out `.vscode` and 'node_module' folder.
@@ -49,8 +55,9 @@ VUE_APP_URL = https://www.bamsdev.penndot.gov/apis
 VUE_APP_NODE_URL = https://www.bamsdev.penndot.gov/node
 ```
 * Go to the src/oidc-config.ts file of the Vuejs app
-* Change the third and fourth lines to:
+* Change lines 2, 3, and 4 to:
 ```
+authorizationEndpoint: 'https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/authorize',
 clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c',
 redirectUri: 'https://www.bamsdev.penndot.gov/Authentication/'
 ```
@@ -62,8 +69,9 @@ redirectUri: 'https://www.bamsdev.penndot.gov/Authentication/'
 VUE_APP_URL = https://www.bamssyst.penndot.gov/apis
 VUE_APP_NODE_URL = https://www.bamssyst.penndot.gov/node
 ```
-* Change the third and fourth lines of oidc-config.js to:
+* Lines 2, 3, and 4 of oidc-config.js to:
 ```
+authorizationEndpoint: 'https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/authorize',
 clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c',
 redirectUri: 'https://www.bamssyst.penndot.gov/Authentication/'
 ```
@@ -74,8 +82,9 @@ redirectUri: 'https://www.bamssyst.penndot.gov/Authentication/'
 VUE_APP_URL = https://www.bams.penndot.gov/apis
 VUE_APP_NODE_URL = https://www.bams.penndot.gov/node
 ```
-* Change the third and fourth lines of oidc-config.js to:
+* Lines 2, 3, and 4 of oidc-config.js to:
 ```
+authorizationEndpoint: 'https://oidcservices.penndot.gov/affwebservices/CASSO/oidc/BAMS/authorize',
 clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a',
 redirectUri: 'https://www.bams.penndot.gov/Authentication/'
 ```
@@ -87,8 +96,9 @@ redirectUri: 'https://www.bams.penndot.gov/Authentication/'
 VUE_APP_URL = https://apis.iam-deploy.com
 VUE_APP_NODE_URL = https://node-apis.iam-deploy.com
 ```
-* The third and fourth lines of oidc-config.js should be:
+* Lines 2, 3, and 4 of oidc-config.js should be:
 ```
+authorizationEndpoint: 'https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS/authorize',
 clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c',
 redirectUri: 'https://iam-deploy.com/Authentication/'
 ```
