@@ -36,13 +36,29 @@ For PROD: https://oidcservices.penndot.gov/affwebservices/CASSO/oidc/BAMS
 
 ## Creating a Nodejs Package
 * Take out `.vscode` and 'node_module' folder.
-* For the DEV and SYST builds, ensure that the tenth line of the file authorization/authorizationConfig.js is:
+* For the DEV and SYST builds, ensure that the contents of the file authorization/authorizationConfig.js are:
 ```
-clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
+esecPublicKey: {
+        "kty": "RSA",
+        "e": "AQAB",
+        "use": "sig",
+        "kid": "6b0dd418-def7-48cf-96d2-673bb0b0244f",
+        "n": "47FA3w2IWeIyh7IPr0NS7OeTpC94BtMLF8JMnqUWMLmWCud26lCb6-6L45BRoALPpksNwLfeRtf_jFE8kaoiiixJPP8jhL8oAVK9vE7X4KetUNT_HKtjzkp49Rvp0tpz-UKiv0F_u5XC54PdisfgQrstRMOHKUMeQEFjpF-pg9U"
+    },
+    issuer: 'https://oidcservicessyst.penndot.gov/affwebservices/CASSO/oidc/BAMS',
+    clientId: 'a56bb9d5-190d-4873-afea-0767d82dd91c'
 ```
-* For the PROD build, modify the tenth line of the file authorization/authorizationConfig.js to:
+* For the PROD build, replace the authorizationConfig with:
 ```
-clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
+esecPublicKey: {
+        "kty": "RSA",
+        "e": "AQAB",
+        "use": "sig",
+        "kid": "6b00ffec-d51c-435b-867f-7c870ee6945c",
+        "n": "sVBdiGSCsAXigGHn1KZej4aqnjZrgimUIRtL7VWx6VzEJ9fu8JsDiwx_cGkRuettINdYM9U4_akuJqITwSsTIv_VhJRYprVZJChlwObKVPLmPEs4oa4Wuk6Iy81P4jg2-7GV37ScOyD4rxxhff4F-Kh5MflYZpPUYjjJkaJcJVs"
+    },
+    issuer: 'https://oidcservices.penndot.gov/affwebservices/CASSO/oidc/BAMS',
+    clientId: '37db8371-3f80-45d4-a4bd-48c080b2865a'
 ```
 * Send the rest of the package to PennDOT.
 * For nodejs also, we will create 3 different folders with different names but all these will have the same code.
