@@ -8,12 +8,13 @@
 ```
 <ESECConfig>
   <add key="ESECBaseAddress" value=""/>
-  <add key="ESECClientID" value="{Client ID}"/>
-  <add key="ESECClientSecret" value="{Client Secret}"/>
-  <add key="ESECRedirect" value="{Redirect URI}"/>
+  <add key="ESECClientID" value=""/>
+  <add key="ESECClientSecret" value=""/>
+  <add key="ESECRedirect" value=""/>
 </ESECConfig>
 ```
-The client secret has been omitted for security.
+
+The client secret has been omitted for security. It can be found in the ESEC metadata sent by Vijay.
 The client ID will be:
 
 For DEV and TEST: a56bb9d5-190d-4873-afea-0767d82dd91c
