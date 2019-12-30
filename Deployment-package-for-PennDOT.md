@@ -70,6 +70,7 @@ esecPublicKey: {
 ```
 VUE_APP_URL = https://www.bamsdev.penndot.gov/apis
 VUE_APP_NODE_URL = https://www.bamsdev.penndot.gov/node
+VUE_APP_SOCKET_PATH = /node/socket.io
 ```
 * Go to the src/oidc-config.ts file of the Vuejs app
 * Change lines 2, 3, and 4 to:
@@ -85,6 +86,7 @@ redirectUri: 'https://www.bamsdev.penndot.gov/Authentication/'
 ```
 VUE_APP_URL = https://www.bamssyst.penndot.gov/apis
 VUE_APP_NODE_URL = https://www.bamssyst.penndot.gov/node
+VUE_APP_SOCKET_PATH = /node/socket.io
 ```
 * Lines 2, 3, and 4 of oidc-config.js to:
 ```
@@ -96,8 +98,9 @@ redirectUri: 'https://www.bamssyst.penndot.gov/Authentication/'
 * This will create a package for PennDOT `Test (SysT)`server
 * Change the urls again to 
 ```
-VUE_APP_URL = https://www.bams.penndot.gov/apis
-VUE_APP_NODE_URL = https://www.bams.penndot.gov/node
+VUE_APP_URL = https://www.bamsdev.penndot.gov/apis
+VUE_APP_NODE_URL = https://www.bamsdev.penndot.gov/node
+VUE_APP_SOCKET_PATH = /node/socket.io
 ```
 * Lines 2, 3, and 4 of oidc-config.js to:
 ```
@@ -110,8 +113,9 @@ redirectUri: 'https://www.bams.penndot.gov/Authentication/'
 
 ## For our deployment server
 ```
-VUE_APP_URL = https://apis.iam-deploy.com
+VUE_APP_URL = https://apis.iam-deploy.com/
 VUE_APP_NODE_URL = https://node-apis.iam-deploy.com
+VUE_APP_SOCKET_PATH = /socket.io
 ```
 * Lines 2, 3, and 4 of oidc-config.js should be:
 ```
