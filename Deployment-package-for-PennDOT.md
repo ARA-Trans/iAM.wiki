@@ -98,8 +98,8 @@ redirectUri: 'https://www.bamssyst.penndot.gov/Authentication/'
 * This will create a package for PennDOT `Test (SysT)`server
 * Change the urls again to 
 ```
-VUE_APP_URL = https://www.bamsdev.penndot.gov/apis
-VUE_APP_NODE_URL = https://www.bamsdev.penndot.gov/node
+VUE_APP_URL = https://www.bams.penndot.gov/apis
+VUE_APP_NODE_URL = https://www.bams.penndot.gov/node
 VUE_APP_SOCKET_PATH = /node/socket.io
 ```
 * Lines 2, 3, and 4 of oidc-config.js to:
