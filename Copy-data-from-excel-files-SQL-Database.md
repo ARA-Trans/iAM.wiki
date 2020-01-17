@@ -6,8 +6,8 @@
 
 * Queries: -
   * 1. To remove and create PennDOT_Report_A table:
-  ```
-USE [BridgeCare_Prod_Test]
+
+```USE [BridgeCare_Prod_Test]
 GO
 
 /****** Object:  Table [dbo].[PennDot_Report_A]    Script Date: 10/29/2019 9:58:23 AM ******/
@@ -165,13 +165,12 @@ CREATE TABLE [dbo].[PennDot_Report_A](
 GO
 
 SET ANSI_PADDING OFF
-GO
-```
+GO```
+
 * Here the database name is `BridgeCare_Prod_Test`, change it to the correct database name.
 * 2. To insert data in newly created PennDOT_Report_A table
-```
 
- SET IDENTITY_INSERT PennDot_Report_A ON
+```SET IDENTITY_INSERT PennDot_Report_A ON
 
 insert into  PennDot_Report_A (BRKEY, DISTRICT, COUNTY, BRIDGE_ID, LOCATION, FEATURE_CARRIED, FEATURE_INTERSECTED, OWNER_CODE, LENGTH,
 Deck_Area, Number_Spans, Structure_Type, YEAR_BUILT, POST_STATUS, Single, Comb, Other, [DECK]
@@ -413,8 +412,8 @@ Deck_Area, Number_Spans, Structure_Type, YEAR_BUILT, POST_STATUS, Single, Comb, 
 --update PennDot_Report_A set INSPDATE = Original_INSPDATE
 --update PennDot_Report_A set INSPDATE = '1/1/2016' where INSPDATE not like '%2016' and INSPDATE not like '%2017' and INSPDATE not like '%2018' and INSPDATE not like '%2019'
 --select CAST(DECK_AREA AS float) AS DC  from PennDot_Report_A where DECK_AREA <> '--'
---update PennDot_Report_A set culv = 'N', deck = 'N', sup = 'N', sub = 'N' where culv = '_'
-```
+--update PennDot_Report_A set culv = 'N', deck = 'N', sup = 'N', sub = 'N' where culv = '_'```
+
 * In the above query the temporary tables are  `BridgeCare_web_Inventory_Table_01_06_20` and `Operating_Rating_Vs_Inventory_Rating_Data_asof_01_06_19` change these names to the temp tables you have created from the excel file.
 * The commented code at the bottom is to correct some data issues, if there are any.
 * These queries are also available in the Azure server under `Documents/ SQL server management studio`
