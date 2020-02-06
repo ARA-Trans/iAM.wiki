@@ -64,7 +64,7 @@ net:
 * The MongoDB as a service is now running.
 * You can check that by heading back to the command prompt. Under the path `C:\Program Files\MongoDB\Server\4.0\bin`. Run `mongo`
 * This will open up a mongo shell
-
+* Use command `rs.initiate()` to initiate the replica set
 * To add a user in MongoDb from shell: 
   * First open the shell by using command `mongo`
   * Then use
