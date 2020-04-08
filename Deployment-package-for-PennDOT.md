@@ -1,8 +1,21 @@
+## Deployment Script
+In iAM/Deployment, there is a powershell script, deploy.ps1, which automates most of the process of creating deployment packages for PennDOT and iAM-Deploy.
+
+Before ever using the deployment script, you will need to fill in each of the iAM/Deployment/configurations subfolders (configurations/bams, configurations/bamsdev, configurations/bamssyst, configurations/iam-deploy) with an appropriate esec.config file for that configuration. Since these files will contain the client secret, they cannot be kept on the repo.
+
+Before each time the deployment script is run, you will need to publish the C# app from within Visual Studio. Once that is done, launch the script from a powershell window where the current working directory is iAM/Deployment. (Right-clicking the script from file explorer and selecting "Run with PowerShell" will launch using the correct working directory.)
+
+The script will ask you to confirm that you've published the C# app, then a name for the deployment package can be input, and the script will run for a few minutes. When it is done, you will find a folder with the name of the deployment in the iAM/Deployment/Deployment_Packages folder. Inside, there will be a .zip archive for each configuration. The archive will contain all 3 fully-configured apps.
+
+The script creates the iAM-deploy package first, and will probably produce the .zip archive for iAM-deploy long before the script finishes running. As soon as the .zip archive is created, it is ready to deploy.
+
+If the deployment script fails, here is how to manually create the deployments:
+
 ## Creating a C# package
 * Publish the BridgeCare application
-* In the `publish` folder, go to 'bin' folder and delete 'PCI.dll' and 'PCI.pdb'
+* In the `publish` folder, go to 'bin' folder and delete 'PCI.dll' and 'PCI.pdb', if they exist. (These will not be generated any more after the PCI refactoring, but they may linger in your file system from older builds.)
 * If PennDOT is deploying the C# application with PCI dlls, the website is not working. So, delete those from the `bin` folder.
-* We send 3 different packages of the C# application. For Dev, Stage and Prod. They are the same package, just create 3 copies and name them accordingly. 
+* We send 3 different packages of the C# application. For Dev, Syst (Staging) and Prod. They are the same package, just create 3 copies and name them accordingly. 
 * Don't worry about the connection string. PennDOT take cares of that.
 * PennDOT will need an esec.config file with the following information:
 ```
