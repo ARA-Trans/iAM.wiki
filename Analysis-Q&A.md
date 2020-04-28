@@ -1,4 +1,4 @@
-# Does any attribute deteriorate on a section during a year in which that section has a treatment being applied (or a committed project)?
+### Does any attribute deteriorate on a section during a year in which that section has a treatment being applied (or a committed project)?
 
 This might be a Gregg question, but I will give you my expectation:  Every year, a treatment is applied.  That might be the default treatment (No Treatment), but the system still treats it as a treatment.  So, attributes always deteriorate except when they have a stated consequence (i.e., PCI +20 or DECK_SEEDED = 9.99)
 
