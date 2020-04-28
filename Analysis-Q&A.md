@@ -25,11 +25,11 @@ Scheduling overrides shadowing (# of years before)
 
 If treatment A schedules treatment C in 2 years, then next year treatment B schedules treatment D in 1 year, do both C and D happen the next year? (Or is it disallowed, or an error of some sort?) (edited) 
 
-Good question.  I sent to client
+This is likely an error case and should not be allowed. We are checking with the client.
 
 ### Per year of simulation, in what order do sections have treatments "applied"/recorded against budgets? I might be missing concepts here. Like when "spending as budget permits", which potential projects "go first" in taking money out of the pot? (Edit: To clarify, this is about when the optimization value of 2 or more projects are equal.) (edited) 
 
-[]
+This will be determined depending on which treatment appears in the list first. I'm not sure how they are placed in the list.
 
 ### In the desktop app, I see that committed projects have a "years before same" field. Since committed projects are treated uniquely, how can there ever be a "same" committed project?
 
