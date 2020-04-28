@@ -1,17 +1,10 @@
 ### Does any attribute deteriorate on a section during a year in which that section has a treatment being applied (or a committed project)?
 
-This might be a Gregg question, but I will give you my expectation:  Every year, a treatment is applied.  That might be the default treatment (No Treatment), but the system still treats it as a treatment.  So, attributes always deteriorate except when they have a stated consequence (i.e., PCI +20 or DECK_SEEDED = 9.99)
+Every year, a treatment is applied.  That might be the default treatment (No Treatment), but the system still treats it as a treatment.  So, attributes always deteriorate except when they have a stated consequence (i.e., PCI +20 or DECK_SEEDED = 9.99)
 
 Think about it like this:  If you replace a bridge deck, the substructure will still deteriorate.
 
-William Rummler:face_with_monocle:  1:42 PM
-I see, yeah, that makes sense
-:+1:
-1
-
-
-William Rummler:face_with_monocle:  3:23 PM
-@channel I've noticed (in the desktop app anyway) that a treatment consequence has both a "change" expression and an "equation" expression. How do these relate to each other? I had thought (from screen caps of an old version of RoadCare) that only a "change" expression was able to be input. If both are input, which one takes effect?
+### Noted that a treatment consequence has both a "change" expression and an "equation" expression. How do these relate to each other? If both are input, which one takes effect?
 
 Jake Walter  3:27 PM
 It is an either or
