@@ -18,7 +18,8 @@ In a given treatment the combination of criteria and attribute should only yield
 
 That is a quirk of the desktop UI.  They are an input to the analysis. It does not allow that to be populated until one run is completed. So that is can construct the UI with the various segments in that particular run. The web version does not require this.
 
-### Are scheduled treatments ever subject to the "number of years before any/same" restrictions? For example, treatment A is applied and schedules treatment B in 2 years and also has "number of years before same" equal to 8; then, in 2 years, treatment B is applied and schedules treatment A in 3 years; then, in 3 more years, treatment A is applied, even though it hasn't been 8 years since the previous application of treatment A. Is this what happens? Or does treatment B's attempted scheduling of treatment A get ignored, or pushed out, or what?
+### Are scheduled treatments ever subject to the "number of years before any/same" restrictions? 
+#### For example, treatment A is applied and schedules treatment B in 2 years and also has "number of years before same" equal to 8; then, in 2 years, treatment B is applied and schedules treatment A in 3 years; then, in 3 more years, treatment A is applied, even though it hasn't been 8 years since the previous application of treatment A. Is this what happens? Or does treatment B's attempted scheduling of treatment A get ignored, or pushed out, or what?
 
 Scheduling overrides shadowing (# of years before)
 
