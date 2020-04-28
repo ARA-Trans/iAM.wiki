@@ -29,7 +29,9 @@ This is likely an error case and should not be allowed. We are checking with the
 
 ### Per year of simulation, in what order do sections have treatments "applied"/recorded against budgets? I might be missing concepts here. Like when "spending as budget permits", which potential projects "go first" in taking money out of the pot? (Edit: To clarify, this is about when the optimization value of 2 or more projects are equal.) (edited) 
 
-This will be determined depending on which treatment appears in the list first. I'm not sure how they are placed in the list.
+All possible treatments are ordered by Benefit/Cost (descending).  Benefit is either the Incremental Benefit or Remaining Life.  Cost is the unit cost (cost of the project divided by the area/quantity).   When solving Budget Permits, the analysis loops through Priorities (outer loop) and Budgets (inner loop).  It loops through the entire list of possible treatments in descending order. If Budget is available (Priority, Budget, Budget Criteria, Cash Flow, etc) the project is picked.  Each section can only get one treatment per year.  If no treatment is selected after loop, apply no treatment.
+
+If two projects have the exact same Benefit Cost, take either.  It does not happen often, but if it does there is no problem with picking either project.  Remember, it is a Benefit/Unit Cost.  Sections (bridges) are usually of different sizes.  PennDot also adds a factor that starts each project at a different seed so there are never two projects with identical benefit.
 
 ### In the desktop app, I see that committed projects have a "years before same" field. Since committed projects are treated uniquely, how can there ever be a "same" committed project?
 
