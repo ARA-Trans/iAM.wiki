@@ -35,7 +35,7 @@ If two projects have the exact same Benefit Cost, take either.  It does not happ
 
 ### In the desktop app, I see that committed projects have a "years before same" field. Since committed projects are treated uniquely, how can there ever be a "same" committed project?
 
-There really can't be - committed projects are supposed to override all the other rules. So If I have a years before same condition on a treatment application, I think it should be ignored for committed projects.
+You are correct that committed projects are unique, but they all have a Treatment Name.  If the name of the treatment is the SAME, it is considered equal for Years Before Same.
 
 ### How is "remaining life" computed for a single attribute? I have the following definition from Gregg's glossary:
 The remaining life of a section is the number of years (fractional) that a Section will take for one of its Attributes to become reach its Remain Life Limit.  Remaining life cannot be negative.  The attribute with the lowest remaining life (multiple remaining life Criteria value pairs for a single Attribute can be valid simultaneously) is the sections remaining life.
