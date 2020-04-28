@@ -23,7 +23,7 @@ That is a quirk of the desktop UI.  They are an input to the analysis. It does n
 
 Scheduling overrides shadowing (# of years before)
 
-If treatment A schedules treatment C in 2 years, then next year treatment B schedules treatment D in 1 year, do both C and D happen the next year? (Or is it disallowed, or an error of some sort?) (edited) 
+### If treatment A schedules treatment C in 2 years, then next year treatment B schedules treatment D in 1 year, do both C and D happen the next year? (Or is it disallowed, or an error of some sort?)
 
 This is likely an error case and should not be allowed. We are checking with the client.
 
