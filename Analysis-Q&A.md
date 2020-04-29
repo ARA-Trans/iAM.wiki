@@ -49,3 +49,17 @@ You cannot just calculate the RL using the equations (or piecewise).  You must d
 If your remaining life limit was 80, your remaining life would be 6.5.   The value before the limit was 80.5, the value after the limit was 79.5. 
 
 (80.5 - 80) / (80.5 - 79.5) = 0.5 (which is the fractional remaining life which is add to 6 (the value at 80.5).
+
+### For RLL criteria, I assume they are evaluated only once, up-front at the beginning of the 100-year "outlook" loop, correct? If so, are they evaluated before or after the treatment-under-consideration is applied?
+
+Yes.  The remaining life limits (RLL) are evaluated with the section at its current value before the treatment is applied and any deterioration occurs.  You do not recheck the RLL after each on year deterioration.  They are also recalculated after the treatment is applied (using any changed consequences to re-evaluate RLL criteria) to get the new value for remaining life.  The difference in remaining life in the do nothing scenario (No Treatment) and for the potential treatment is the remaining life improvement which is the Benefit for a Remaining Life/Cost(unit) analysis.
+
+### If a single attribute has multiple RLLs meeting their criteria, do we simply use the "worst" limit value (highest or lowest depending on direction of deterioration)?
+
+Yes.  Always use the shortest (worst remaining life).  The reason is that different section (bridges) can have different criteria.   All bridges may have a RLL of 3 for the Deck, but Interstate Bridges have a value of 5 (Interstate being a subset of all bridges).
+
+The smallest value of Remaining Life is zero.  Neither Benefit nor Remaining Life can be negative.   With multiple attributes, the same applies.  For Bridges for example a Bridge is out of Remaining Life when DECK < 5  or STRUCTURE < 6 or SUBSTRUCTURE < 3.  In a bridge with a Deck of 9 (remaining life 40 years), Structure of 9 (remaining life 30 years)  and SUBSTRUCTURE  of 2 (remaining life -10 years which is set to 0).    The Remaining Life of the Bridge is 0.  One attribute SUBSTRUCTURE has failed, therefore the bridge has no remaining life.
+
+The same concept apply to Deficient.  Deficient are very similar to RLL, but subtly different.   A Deficient rating/value is used in Targets and Deficient Met analysis.  The reason we split them into two categories is that  you can have a Deficient Level target that is higher than the level the asset has no remaining life.  For example, we can say the 80% of bridges should have a DECK > 8, 90% Deck > 6, 99% Deck > 5 and 100% Deck > 4.   The RLL may be a 4 for Deck, but the agency has other targets it is trying to meet.
+
+A bridge that meets fixes all 4 targets (i.e. a bridge with a DECK of 3), will have its benefit multiplied by 4.   Another bridge with a Deck of 5.5 will fix two of the targets (DECK > 8 and DECK >6) and multiplied by 2.  A bridge with a DECK of 8.2 meets no Deficient limits (multiply by 0), and therefore cannot be selected as a treatment  (treatments with 0 or negative benefit cannot be selected) for this Bridge as it will not improve the effort to meet the deficient targets.
