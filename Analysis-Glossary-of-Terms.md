@@ -40,6 +40,30 @@ Used to compile criteria and equations.  Generates a .NET dll for each equation 
 #### _Criteria_
 _Criteria_ are a set of user defined expressions evaluated against a set of _analysis_ data. If the criteria expression evaluates to true, the action associated with the criteria occurs (i.e. _costs_, _consequences_, _deterioration curve selection_, _feasibility_, etc.). Criteria can be blank or null. _Blank or null criteria have specific behavior depending on the scenario object using the criteria set._ (See below).
 
+##### Budget criteria
+Determines if a _treatment_ can spend from a _budget_.  A blank or null budget _criteria_ allows the treatment to spend from that budget.
+
+##### Calculated attribute criteria
+Determines which _calculated attribute_ equations to use. Blank or null calculated attribute _criteria_ are ignored if another calculated attribute criteria evaluates true.
+
+##### Consequence criteria
+Determines if a _consequence_ should be applied to an _attribute_. A blank or null consequence criteria are ignored if another consequence criteria has evaluated true.
+
+##### Cost criteria
+Determines if a given _cost_ should be applied to an associated _treatment_.  The total cost will be divided by the area of the asset to determine a cost per unit area.  Blank or null cost criteria are evaluated even if other cost criteria evaluate true.
+
+##### Deficient criteria
+Determines whether or not to include _sections_ in _deficient_ calculations. The value for deficient is compared to the value paired with the _criteria_.
+
+##### Deterioration criteria
+Determine if the deterioration equation should be applied to an attribute.  Blank or null deterioration criteria are ignore if another deterioration criteria has evaluated true.
+•	Jurisdiction criteria – Determines which sections are to be included in the simulation. Unlike all other criteria, jurisdiction criteria are not evaluated using the CodeDom compiler.  Instead an non null or blank criteria is added to the select statement when selecting sections.  The jurisdiction criteria is evaluated on non-roll forward data.
+•	Priority criteria - Determines if a section is included in a given priority level.  Sections can fall into multiple criteria levels.  A blank or null criteria level allows all sections to spend from a given priority level.
+•	Remaining life criteria – Determines if the limit for remaining life is evaluated.  The limit is a floor or ceiling depending if the attribute is Ascending.  A blank or null Criteria applies to all sections.
+•	Target criteria – Determines if a section is included in calculation of a Target.  Blank and null target criteria always apply to all sections determined by the jurisdiction criteria. 
+•	Treatment Feasibility – Determines if a given treatment can be selected. Blank and null treatment feasibility not considered.
+
+
 #### _Default Value_
 
 #### _Deficient_
