@@ -23,3 +23,17 @@ An _attribute_ property which defines the limit below which _benefit_ does not a
 
 #### _Benefit Variable_
 The _attribute_ that the _analysis_ will optimize on if the _incremental benefit/cost_ or _maximum benefit_ analysis type is selected. The _benefit variable_ can be a _calculated attribute_.  Not used for _remaining life_ analysis types.
+
+#### _Budget_
+
+#### _Budget Order_
+
+#### _Cash Flow_
+
+#### _Calculated Attributes_
+
+#### _Committed Project_
+
+#### ~~_CodeDom_~~ Antlr/Linq
+Used to compile criteria and equations.  Generates a .NET dll for each equation or criteria. Improves performance of iAM during the analysis step.
+
