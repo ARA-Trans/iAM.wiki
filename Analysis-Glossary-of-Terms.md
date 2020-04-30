@@ -20,3 +20,6 @@ This is an _attribute_ property that is true when the attribute gets larger with
 
 #### _Benefit Limit_
 An _attribute_ property which defines the limit below which _benefit_ does not accrue during an _analysis_.  For example a bridge condition index may range from 0-10.  Bridge condition indexes below 2 have no value and should not be counted.
+
+#### _Benefit Variable_
+The _attribute_ that the _analysis_ will optimize on if the _incremental benefit/cost_ or _maximum benefit_ analysis type is selected. The _benefit variable_ can be a _calculated attribute_.  Not used for _remaining life_ analysis types.
