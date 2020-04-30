@@ -63,10 +63,14 @@ Determines which sections are to be included in the scenario. Unlike other crite
 
 ##### Priority criteria
 Determines if a section is included in a given priority level.  Sections can fall into multiple criteria levels.  A blank or null criteria level allows all sections to spend from a given priority level.
-•	Remaining life criteria – Determines if the limit for remaining life is evaluated.  The limit is a floor or ceiling depending if the attribute is Ascending.  A blank or null Criteria applies to all sections.
-•	Target criteria – Determines if a section is included in calculation of a Target.  Blank and null target criteria always apply to all sections determined by the jurisdiction criteria. 
-•	Treatment Feasibility – Determines if a given treatment can be selected. Blank and null treatment feasibility not considered.
 
+##### Remaining life criteria
+Determines if the limit for remaining life is to be evaluated. A blank or null criteria applies to all sections means the criteria action applies to all sections.
+##### Target criteria
+Determines if a section is included in calculation of a target. Blank and null target criteria always apply to all sections in the scenario as determined by the jurisdiction criteria.
+
+##### Treatment feasibility
+Determines if a given treatment can be selected. Blank and null treatment feasibility are not considered.
 
 #### Default Value
 
