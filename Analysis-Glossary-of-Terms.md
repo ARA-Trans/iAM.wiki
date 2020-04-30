@@ -37,3 +37,22 @@ The _attribute_ that the _analysis_ will optimize on if the _incremental benefit
 #### ~~_CodeDom_~~ Antlr/Linq
 Used to compile criteria and equations.  Generates a .NET dll for each equation or criteria. Improves performance of iAM during the analysis step.
 
+#### _Criteria_
+
+#### _Default Value_
+
+#### _Deficient_
+
+#### _Deterioration_
+
+#### _Description_
+
+#### _Equations_
+
+#### _Format_
+
+#### _Incremental Benefit/Cost_
+
+#### _Investments_
+
+#### _Minimum_
