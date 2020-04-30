@@ -25,8 +25,10 @@ An attribute property which defines the limit below which benefit does not accru
 The attribute that the analysis will optimize on if the incremental benefit/cost or maximum benefit analysis type is selected. The benefit variable can be a calculated attribute.  Not used for remaining life analysis types.
 
 #### Budget
+The budget a treatment can spend from. A treatment can spend from multiple budgets. Budget criteria are user defined provisions which determine if money can be spent from a budget based on the evaluation of the criteria statement.
 
 #### Budget Order
+Budgets are spent in a user defined order. For example, if there are three budgets, Maintenance, Rehabilitation, and Reconstruction, then all Maintenance projects will be considered first, then Rehabilitation and so on.
 
 #### Cash Flow
 
