@@ -64,7 +64,7 @@ The same concept apply to Deficient.  Deficient are very similar to RLL, but sub
 
 A bridge that meets fixes all 4 targets (i.e. a bridge with a DECK of 3), will have its benefit multiplied by 4.   Another bridge with a Deck of 5.5 will fix two of the targets (DECK > 8 and DECK >6) and multiplied by 2.  A bridge with a DECK of 8.2 meets no Deficient limits (multiply by 0), and therefore cannot be selected as a treatment  (treatments with 0 or negative benefit cannot be selected) for this Bridge as it will not improve the effort to meet the deficient targets.
 
-### What are "reasons" as named in the domain? Conceptually and data-structurally. (Chad: This can be added to the glossary wiki page.)
+### What are "reasons" as named in the domain? Conceptually and data-structurally?
 
 Conceptually, a reason is a description of a decision made by the analysis engine that has a key of asset, treatment type, and year. The asset-treatment-year combination is written to a table along with “Selected” if it was chosen and a different message if it was not chosen.  This is being used to do a deep analysis on why certain treatments are not included in a given work plan.
 
