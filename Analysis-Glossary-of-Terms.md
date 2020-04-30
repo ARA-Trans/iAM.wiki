@@ -38,6 +38,7 @@ The _attribute_ that the _analysis_ will optimize on if the _incremental benefit
 Used to compile criteria and equations.  Generates a .NET dll for each equation or criteria. Improves performance of iAM during the analysis step.
 
 #### _Criteria_
+_Criteria_ are a set of user defined expressions evaluated against a set of _analysis_ data. If the criteria expression evaluates to true, the action associated with the criteria occurs (i.e. _costs_, _consequences_, _deterioration curve selection_, _feasibility_, etc.). Criteria can be blank or null. _Blank or null criteria have specific behavior depending on the scenario object using the criteria set._ (See below).
 
 #### _Default Value_
 
@@ -56,3 +57,45 @@ Used to compile criteria and equations.  Generates a .NET dll for each equation 
 #### _Investments_
 
 #### _Minimum_
+
+#### _Maximum_
+
+#### _Maximum Benefit_
+
+#### _Maximum Remaining Life_
+
+#### _Percent Deficient_
+
+#### _Performance_
+
+#### _Piecewise_
+
+#### _Priority Level_
+
+#### _Project_
+
+#### _Remaining Life_
+
+#### _Remaining Life/Cost_
+
+#### _Roll Forward_
+
+#### _Scheduled_
+
+#### _Section_
+
+#### _Supersedes_
+
+#### _Targets_
+
+#### _Targets/Deficients Met_
+
+#### _Treatment_
+
+#### _Weighting_
+
+#### _Year_
+
+#### _Years Same_
+
+#### _Years Any_
