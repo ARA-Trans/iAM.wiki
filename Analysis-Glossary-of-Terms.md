@@ -14,3 +14,6 @@ An analysis type in which the scenario spends money according to _priorities_ an
 
 #### _Attribute_
 An _analysis_ variable in a _scenario_. ~~May either be a number (double) or a string.~~ Each attribute has a set of values corresponding to time steps in the scenario. Attributes that appear in any field (criteria, equation, combo box) in a scenario are loaded into the analysis at the start of the analysis process. Only attributes used by the scenario are loaded, all others are excluded.
+
+#### _Ascending_
+True when the _attribute_ gets larger with better performance. An example of an _ascending_ variable is PCI.  PCI is 100 when the pavement is new and goes towards 0 as it deteriorates.  An example of a false ascending attribute is IRI. IRI is somewhere near 60 for new pavement and increases as the pavement deteriorates. A pavement with an IRI of 1000 is not drive-able. 
