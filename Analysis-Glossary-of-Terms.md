@@ -56,9 +56,13 @@ Determines if a given cost should be applied to an associated treatment.  The to
 Determines whether or not to include sections in deficient calculations. The value for deficient is compared to the value paired with the criteria.
 
 ##### Deterioration criteria
-Determine if the deterioration equation should be applied to an attribute.  Blank or null deterioration criteria are ignore if another deterioration criteria has evaluated true.
-•	Jurisdiction criteria – Determines which sections are to be included in the simulation. Unlike all other criteria, jurisdiction criteria are not evaluated using the CodeDom compiler.  Instead an non null or blank criteria is added to the select statement when selecting sections.  The jurisdiction criteria is evaluated on non-roll forward data.
-•	Priority criteria - Determines if a section is included in a given priority level.  Sections can fall into multiple criteria levels.  A blank or null criteria level allows all sections to spend from a given priority level.
+Determine if the deterioration equation should be applied to an attribute.  Blank or null deterioration criteria are ignored if another deterioration criteria has evaluated true.
+
+##### Jurisdiction criteria
+Determines which sections are to be included in the scenario. Unlike other criteria, jurisdiction criteria are not evaluated using the ~~CodeDom~~ Antlr/Linq compiler. Instead, a non-null or blank criteria is added to the select statement when filtering sections. The jurisdiction criteria is evaluated against non rolled-forward data.
+
+##### Priority criteria
+Determines if a section is included in a given priority level.  Sections can fall into multiple criteria levels.  A blank or null criteria level allows all sections to spend from a given priority level.
 •	Remaining life criteria – Determines if the limit for remaining life is evaluated.  The limit is a floor or ceiling depending if the attribute is Ascending.  A blank or null Criteria applies to all sections.
 •	Target criteria – Determines if a section is included in calculation of a Target.  Blank and null target criteria always apply to all sections determined by the jurisdiction criteria. 
 •	Treatment Feasibility – Determines if a given treatment can be selected. Blank and null treatment feasibility not considered.
