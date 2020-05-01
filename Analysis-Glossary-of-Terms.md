@@ -34,8 +34,10 @@ Budgets are spent in a user defined order. For example, if there are three budge
 Cash flow, also known as split treatment, is a criteria filtered splitting algorithm of projects over set budget amounts into multiple year projects. A project is selected using the usual method, and then is split into user determined amounts. Subsequent years of cash flow project are a type of committed project.
 
 #### Calculated Attributes
+Attributes that are calculated from other attributes. The equation to calculate attributes is criteria driven.  After every update of consequences, all calculated attributes are recalculated.
 
 #### Committed Project
+A committed project occurs when a treatment is set for a given section for a given time step by user input or by means of scheduled project or cash flow (split treatment). Each committed project’s name, cost and consequence is uniquely defined. Committed projects are often derived from a treatment, but are independent thereof. Committed projects can have their own unique costs (or no costs at all).  Committed projects can have unique consequences, though in the case of multiple instances of the same Equation the system only compiles it once.
 
 #### ~~CodeDom~~ Antlr/Linq
 Used to compile criteria and equations.  Generates a .NET dll for each equation or criteria. Improves performance of iAM during the analysis step.
