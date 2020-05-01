@@ -31,6 +31,7 @@ The budget a treatment can spend from. A treatment can spend from multiple budge
 Budgets are spent in a user defined order. For example, if there are three budgets, Maintenance, Rehabilitation, and Reconstruction, then all Maintenance projects will be considered first, then Rehabilitation and so on.
 
 #### Cash Flow
+Cash flow, also known as split treatment, is a criteria filtered splitting algorithm of projects over set budget amounts into multiple year projects. A project is selected using the usual method, and then is split into user determined amounts. Subsequent years of cash flow project are a type of committed project.
 
 #### Calculated Attributes
 
