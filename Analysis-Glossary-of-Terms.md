@@ -111,16 +111,22 @@ Determines a cost for a scenario entity.  Non-exclusive.  Multiple costs can be 
 Defines how an attribute changes over time. Can be either an equation or piece-wise function.  Deterioration curves are applied to sections based on user defined criteria. The scenario warns the user if it detects multiple valid deterioration curves for a section. In the case multiple deterioration curves are valid, the analysis should choose the most conservative (worst performing) curve.
 
 #### Format
+A C# format string to apply to an attribute's output data.
 
 #### Incremental Benefit/Cost
+The area under the deterioration curve after the application of a treatment compared to the area under the deterioration curve if no treatment is applied. (and above the deficiency threshold for the attribute, if it has one?)
 
 #### Investments
+Stores data for start year, length of analysis, budget definitions, budget orders, annual spending for budgets and budget criteria.
 
 #### Minimum
+The minimum value an attribute can have.
 
 #### Maximum
+The maximum value an attribute can have.
 
 #### Maximum Benefit
+A method for selecting a Treatment pick according to the amount of Benefit they give without consideration of the Cost.
 
 #### Maximum Remaining Life
 
