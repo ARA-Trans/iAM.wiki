@@ -101,9 +101,14 @@ Calculates a new value of an attribute. Can be applied as follows:
 - +\%\# Increase the current value by the given percentage. Example, current value is 8, with a +10% consequence.  New value is 8.8
 - -\%\# - Decreases the current value by that percentage. Example, current value is 8, with a -50% consequence. The new value is 4. 
 
-##### Committed Equations – A special case of a Consequence Equation.   Where Consequence Equation are tied to a specific Treatment each committed equation can be unique to that  specific Committed Project. The system looks for committed equations that are the same across Committed Projects and compiles each unique equation only once (storing the result in a dictionary).
-•	Cost equation – Determination of a cost.  Non-exclusive.  Multiple cost can be selected at the same time if Cumulative Cost flag is true.
-•	Deterioration curve – How an attribute changes over time.  Can either be an equation or piecewise.  Deterioration curves are selected by criteria.  System should warn if multiple valid deterioration curves are valid.  In the case multiple are valid, chose the most conservative (worst performing).  It is recommended that the [AGE] attribute be included.  This allows the value to deteriorate with the passing of time.  It is possible to use a time attribute other than [AGE], though this comes with a performance hit.
+##### Committed Equations
+A special case of a consequence equation. Each committed equation can be unique to a specific committed project.
+
+##### Cost equation
+Determines a cost for a scenario entity.  Non-exclusive.  Multiple costs can be selected at the same time if the cumulative cost flag is true.
+
+#### Deterioration curve
+Defines how an attribute changes over time. Can be either an equation or piece-wise function.  Deterioration curves are applied to sections based on user defined criteria. The scenario warns the user if it detects multiple valid deterioration curves for a section. In the case multiple deterioration curves are valid, the analysis should choose the most conservative (worst performing) curve.
 
 #### Format
 
