@@ -37,7 +37,7 @@ Cash flow, also known as split treatment, is a criteria filtered splitting algor
 Attributes that are calculated from other attributes. The equation to calculate attributes is criteria driven.  After every update of consequences, all calculated attributes are recalculated.
 
 #### Committed Project
-A committed project occurs when a treatment is set for a given section for a given time step by user input or by means of scheduled project or cash flow (split treatment). Each committed project’s name, cost and consequence is uniquely defined. Committed projects are often derived from a treatment, but are independent thereof. Committed projects can have their own unique costs (or no costs at all).  Committed projects can have unique consequences, though in the case of multiple instances of the same Equation the system only compiles it once.
+A committed project occurs when a treatment is set for a given section for a given time step by user input or by means of scheduled project or cash flow (split treatment). Each committed project’s name, cost and consequence is uniquely defined. Committed projects are often derived from a treatment, but are independent thereof. Committed projects can have their own unique costs (or no costs at all). Committed projects can have unique consequences.
 
 #### ~~CodeDom~~ Antlr/Linq
 Used to compile criteria and equations.  Generates a .NET dll for each equation or criteria. Improves performance of iAM during the analysis step.
@@ -78,14 +78,32 @@ Determines if a section is included in calculation of a target. Blank and null t
 Determines if a given treatment can be selected. Blank and null treatment feasibility are not considered.
 
 #### Default Value
+All attributes have a default value to use if the value is NULL.
 
 #### Deficient
+Determines whether or not to include sections in deficiency calculations. The value representing a deficient section is compared to the value paired with the criteria.
 
 #### Deterioration
-
-#### Description
+Deterioration is the process that defines how an attribute changes (degrades) over time.
 
 #### Equations
+The calculation of a new value from current values (and/or defaults in the simulation).
+
+##### Calculated attribute equation 
+The equation that defines how a calculated attribute changes during each time step in the analysis (this includes consequence application or normal deterioration).
+
+##### Consequence equation
+Calculates a new value of an attribute. Can be applied as follows:
+
+- \# By entering a value. This sets the attribute to the value entered.
+- +\# Adds the number to the current value.
+- \# Subtracts the number from the current value.
+- +\%\# Increase the current value by the given percentage. Example, current value is 8, with a +10% consequence.  New value is 8.8
+- -\%\# - Decreases the current value by that percentage. Example, current value is 8, with a -50% consequence. The new value is 4. 
+
+##### Committed Equations – A special case of a Consequence Equation.   Where Consequence Equation are tied to a specific Treatment each committed equation can be unique to that  specific Committed Project. The system looks for committed equations that are the same across Committed Projects and compiles each unique equation only once (storing the result in a dictionary).
+•	Cost equation – Determination of a cost.  Non-exclusive.  Multiple cost can be selected at the same time if Cumulative Cost flag is true.
+•	Deterioration curve – How an attribute changes over time.  Can either be an equation or piecewise.  Deterioration curves are selected by criteria.  System should warn if multiple valid deterioration curves are valid.  In the case multiple are valid, chose the most conservative (worst performing).  It is recommended that the [AGE] attribute be included.  This allows the value to deteriorate with the passing of time.  It is possible to use a time attribute other than [AGE], though this comes with a performance hit.
 
 #### Format
 
