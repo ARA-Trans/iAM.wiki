@@ -129,18 +129,25 @@ The maximum value an attribute can have.
 A method for selecting a Treatment pick according to the amount of Benefit they give without consideration of the Cost.
 
 #### Maximum Remaining Life
+A method for selecting a treatment to pick according to the amount of remaining life provided by the consequence of the treatment without consideration of the cost of the treatment.
 
 #### Percent Deficient
+The area weighted percentage of sections that are allowed to be deficient during an analysis.
 
 #### Performance
+Synonym for deterioration
 
 #### Piecewise
+A type of deterioration equations where pairs of age/value are given for an attribute. For years in between given pairs, a linear interpolation is performed.
 
 #### Priority Level
+A criteria filtered limit on the percentage of a budget that can be spent on a treatment. If money allocated to a priority is not spent it carries over to the next lower priority.  If the use extra funds across budgets flag is set, the extra money is given to the next budget in the budget order.
 
 #### Project
+A treatment for a given section.
 
 #### Remaining Life
+The remaining life of a section is the number of years (fractional) that a section will take for one of its attributes to become reach its remaining life limit.  Remaining life cannot be negative.  The attribute with the lowest remaining life (multiple remaining life Criteria value pairs for a single Attribute can be valid simultaneously) is the sections remaining life.
 
 #### Remaining Life/Cost
 
