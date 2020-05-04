@@ -150,14 +150,19 @@ A treatment for a given section.
 The remaining life of a section is the number of years (fractional) that a section will take for one of its attributes to become reach its remaining life limit.  Remaining life cannot be negative.  The attribute with the lowest remaining life (multiple remaining life Criteria value pairs for a single Attribute can be valid simultaneously) is the sections remaining life.
 
 #### Remaining Life/Cost
+A method for selecting treatments ordered by remaining life divided by the unit cost.
 
 #### Roll Forward
+The process of applying deterioration curve functions and calculated attribute equations to attribute data, for each time step up, to the start year of the scenario analysis.
 
 #### Scheduled
+A treatment that is scheduled (or committed) in future years as a result of a current project.  A scheduled treatment is considered when calculating incremental benefit and remaining life.
 
 #### Section
+The logical unit on which scenario analyses are performed.  A section can be a single bridge, a length of road between two mileposts, a group of assets (all lights in a parking lot) or a building.  Sections are defined during the segmentation process.
 
 #### Supersedes
+Refers to a criteria filtered list of treatments that the current treatment supersedes. For example, if a section can have both a minor maintenance and a reconstruction treatment, supersedes can require the minor maintenance not be performed if a reconstruction is feasible. If a treatment is listed in the supersedes of a feasible treatment, it will remove that treatment from consideration. Two treatments may mutually remove each other (there is no supersedes precedent).
 
 #### Targets
 
