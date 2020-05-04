@@ -165,15 +165,22 @@ The logical unit on which scenario analyses are performed.  A section can be a s
 Refers to a criteria filtered list of treatments that the current treatment supersedes. For example, if a section can have both a minor maintenance and a reconstruction treatment, supersedes can require the minor maintenance not be performed if a reconstruction is feasible. If a treatment is listed in the supersedes of a feasible treatment, it will remove that treatment from consideration. Two treatments may mutually remove each other (there is no supersedes precedent).
 
 #### Targets
+A target for an attribute for sections which meet a criteria. For example, the average condition index of all sections in a county must be greater than 8 (on a 0-10 scale). Sections can be included in multiple targets. Targets are always calculated when the analysis runs. In targets/deficient met analysis the analysis picks projects in order to meet targets.
 
 #### Targets/Deficients Met
+A method for picking projects in order to meet criteria filtered targets.
 
 #### Treatment
+A specific set of feasibility, costs, consequences, and supersedes.
 
 #### Weighting
+A number attribute that is multiplied by a benefit attribute value for determining benefit.
 
 #### Year
+The year the Priority, Target or Deficient should apply for.
 
 #### Years Same
+Number of years before the same treatment can be applied again to a section. Committed projects may ignore this rule.
 
 #### Years Any
+Number of years before any treatment can be applied to a section. Committed projects may ignore this rule.
