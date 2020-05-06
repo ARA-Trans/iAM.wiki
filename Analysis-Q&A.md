@@ -75,3 +75,15 @@ The No Treatment option may be customized, but it is always there.   Essentially
 ### Suppose you have a selectable treatment named "Foo" with a same-shadow of 10 years, and it gets applied in 2025. Then suppose there's a committed project in 2026 with name "Foo" and a same-shadow of 5 years. What is the last year of shadow for "Foo" treatments, 2031 or 2035? And what is the governing rule in this situation, e.g. "always use the latest shadow value" or "always use the longest shadow value"?
 
 A committed project shadow should override a non-committed project shadow to reduce user confusion.  Therefore, in your example, the committed foo project would have a shadow to 2031.  Scheduled treatments should be handled differently – Probably using the longest shadow. This would need to be discussed with the stakeholders to get more clarification on the requirements and usage associated with the behavior.
+
+### In what year are the consequences of a cash-flow/split treatment applied? First, last, spread out?
+I think I probably need a full "primer" on the cash-flow/split treatment data structure. For example, what does each element of the split treatment input UI mean within the simulation and how is each input meant to be handled?
+When a treatment is applied, how is the treatment's budget-ordering handled w/r/t determining where to allocate cost?
+Suppose we have treatment A with budget-order "B,C" (and both B and C's criteria evaluate true or are blank). Say B doesn't have enough remaining this year to cover A's cost. Do we spend the rest of B and take the balance out of C, or do we move over to C (and possibly repeat the process)?
+Does the "Within Budget"/"Across Budgets" setting have an effect on this?
+When rolling funds "across budgets", does anything ever roll over to the next year? Or does year-rollover only happen with the "Within Budget" setting?
+I need a summary list of ALL optimization strategies and what their objective functions are. ("Incremental Benefit/Cost", etc)
+I need a summary list of ALL spending strategies and how they operate. ("Until Targets Met", etc)
+Basically, just expanding all the current stringly-typed choices in the code out to fully descriptive explanations. (Chad: These two summary lists should go in the glossary.)
+What exactly is happening during the "roll forward" logic at the beginning of the analysis? i.e. "rolling" from what to what?
+Trying to guess here: Is it something similar to the years of the actual analysis period, with performance curves applied etc, except that only committed projects are ever applied?
