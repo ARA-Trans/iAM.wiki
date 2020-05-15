@@ -37,7 +37,7 @@ If two projects have the exact same Benefit Cost, take either.  It does not happ
 
 You are correct that committed projects are unique, but they all have a Treatment Name.  If the name of the treatment is the SAME, it is considered equal for Years Before Same.
 
-### How is "remaining life" computed for a single attribute? I have the following definition from Gregg's glossary:
+### How is "remaining life" computed for a single attribute?
 The remaining life of a section is the number of years (fractional) that a Section will take for one of its Attributes to become reach its Remain Life Limit.  Remaining life cannot be negative.  The attribute with the lowest remaining life (multiple remaining life Criteria value pairs for a single Attribute can be valid simultaneously) is the sections remaining life.
 
 Remaining life is calculated by determining the number of years before the attribute reaches the Remaining Life Limit.   The remaining life limit is criteria driven.  There may be multiple remaining life limits.  For instance, Remaining Life Limit of PCI=20 for all roads, PCI=40 for Interstates and PCI=50 for roads with 100,000 vehicles per day.  Your current value of PCI is 75 and the road meets all three criteria.  Using a combination of the Performance/Deterioration equations, plus the consequence of No  Treatment or Committed Project the value of PCI is calculated year by year.  It reaches a value of 20 after 50 years.  It reaches 40 after 37.5 years and reaches 50 at 17.8 years.   The remaining life for this section is 17.8 for the attribute PCI.  Remember, some attributes get larger with Deterioration/Performance  (example IRI).   In this case the Remaining life limit is a ceiling, not a floor.
@@ -77,13 +77,40 @@ The No Treatment option may be customized, but it is always there.   Essentially
 A committed project shadow should override a non-committed project shadow to reduce user confusion.  Therefore, in your example, the committed foo project would have a shadow to 2031.  Scheduled treatments should be handled differently – Probably using the longest shadow. This would need to be discussed with the stakeholders to get more clarification on the requirements and usage associated with the behavior.
 
 ### In what year are the consequences of a cash-flow/split treatment applied? First, last, spread out?
-I think I probably need a full "primer" on the cash-flow/split treatment data structure. For example, what does each element of the split treatment input UI mean within the simulation and how is each input meant to be handled?
-When a treatment is applied, how is the treatment's budget-ordering handled w/r/t determining where to allocate cost?
-Suppose we have treatment A with budget-order "B,C" (and both B and C's criteria evaluate true or are blank). Say B doesn't have enough remaining this year to cover A's cost. Do we spend the rest of B and take the balance out of C, or do we move over to C (and possibly repeat the process)?
-Does the "Within Budget"/"Across Budgets" setting have an effect on this?
-When rolling funds "across budgets", does anything ever roll over to the next year? Or does year-rollover only happen with the "Within Budget" setting?
-I need a summary list of ALL optimization strategies and what their objective functions are. ("Incremental Benefit/Cost", etc)
-I need a summary list of ALL spending strategies and how they operate. ("Until Targets Met", etc)
-Basically, just expanding all the current stringly-typed choices in the code out to fully descriptive explanations. (Chad: These two summary lists should go in the glossary.)
-What exactly is happening during the "roll forward" logic at the beginning of the analysis? i.e. "rolling" from what to what?
-Trying to guess here: Is it something similar to the years of the actual analysis period, with performance curves applied etc, except that only committed projects are ever applied?
+Consequences are applied in the final year of a cash flowed project, per PennDOT.  During a project, attributes stay the same (again, per PennDOT).  I am not sure how others would like to see this change.  Some thought might be given to if this should be a setting but I think that would be down the road.
+
+### What does each element of the split treatment input UI mean within the simulation and how is each input meant to be handled?
+
+### When a treatment is applied, how is the treatment's budget-ordering handled w/r/t determining where to allocate cost?
+##### Suppose we have treatment A with budget-order "B,C" (and both B and C's criteria evaluate true or are blank). Say B doesn't have enough remaining this year to cover A's cost. Do we spend the rest of B and take the balance out of C, or do we move over to C (and possibly repeat the process)?
+For “Within Budget”, a project has to be funded totally within a budget. So, in your example, the analysis would try to fund A with B. If B did not have enough funding, it would then try with C. If that failed, A would be unfunded.
+
+For “across budgets”, as much as possible is taken from the first budget and then the second budget is checked to see if the shortfall can be made up with the other budget. In this case, the analysis would try and fund A with B. If there was not enough in B, it would see if it could fund it with B+C. If so, it would take all the money available from B and then the remaining funding from C. Conceptually, this would make sense if there was some sort of reserve fund available for large projects.
+
+The big thing here is where the Within Budget/Across Budget setting is applied – at the scenario level or the budget level.  If it was at the budget level, for the across budget example, both B and C would have to be set to Across Budget.
+
+#### Does the "Within Budget"/"Across Budgets" setting have an effect on this?
+
+### When rolling funds "across budgets", does anything ever roll over to the next year? Or does year-rollover only happen with the "Within Budget" setting?
+Funding should always roll over if possible.  I could see a setting in the analysis that would prevent this at the budget level.
+
+### We need a summary list of ALL optimization strategies and what their objective functions are. ("Incremental Benefit/Cost", etc)
+You can optimize based on a value (what a project does for the network) only or a value-to-cost ratio (best bang for the buck). The issue is how is value determined. For that we have two options, benefit and remaining life. 
+
+Remaining life is the simpler option that was discussed previously, it is the amount of time it will take for a critical attribute to reach its minimum acceptable value.
+
+Benefit looks at a differential calculation between the performance of a single, specified metric between the do nothing option and the treatment option. Both the no treatment and the treatment result will have a performance model (note:  they can be different). The difference between the two is calculated (the oft mentioned “area between the curves”)
+
+Most of the different options are based on these two items.  Benefit only, Benefit/Cost, Delta Remaining Life, or Delta Remaining Life/Cost.  The analysis ranks each possible treatment according to selected criteria and then goes down the list expending funds until budget runs out within a single year.
+
+ 
+
+The multi year options optimize over the entire planning window.
+
+ 
+
+The two outliers are unlimited and no work.  This is just doing everything that is feasible and doing nothing at all.  With unlimited, it is possible to have multiple treatment options.  I am not sure which metric is used in this case – I think it is benefit to cost ratio.
+
+### We need a summary list of ALL spending strategies and how they operate. ("Until Targets Met", etc)
+### What exactly is happening during the "roll forward" logic at the beginning of the analysis? i.e. "rolling" from what to what?
+
