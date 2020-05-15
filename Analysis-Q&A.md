@@ -103,14 +103,54 @@ Benefit looks at a differential calculation between the performance of a single,
 
 Most of the different options are based on these two items.  Benefit only, Benefit/Cost, Delta Remaining Life, or Delta Remaining Life/Cost.  The analysis ranks each possible treatment according to selected criteria and then goes down the list expending funds until budget runs out within a single year.
 
- 
-
-The multi year options optimize over the entire planning window.
-
- 
+### What is a multi-year option (versus a non-multi-year option)? I assume this does not refer to the 100-year future-outlook calculation of the objective function value of a feasible treatment.
+The multiyear option is being deprecated.  It never quite worked and definitely does not work with all the new features.
 
 The two outliers are unlimited and no work.  This is just doing everything that is feasible and doing nothing at all.  With unlimited, it is possible to have multiple treatment options.  I am not sure which metric is used in this case – I think it is benefit to cost ratio.
+
+#### What is a multi-year option (versus a non-multi-year option)? I assume this does not refer to the 100-year future-outlook calculation of the objective function value of a feasible treatment.
 
 ### We need a summary list of ALL spending strategies and how they operate. ("Until Targets Met", etc)
 ### What exactly is happening during the "roll forward" logic at the beginning of the analysis? i.e. "rolling" from what to what?
 
+### Is it correct that the accumulation of projected cost during the 100-year outlook on a feasible treatment is just an absolute magnitude, independent of any budgets?
+
+Cost is entirely independent from budget, or even checking if budget is available.
+
+### What is the complete list of all reasons-that-a-treatment-can-be-selected in the system?
+
+There are reasons a treatment cannot be selected (many).  If it does not fail a check why it cannot be selected, it is selected.  There is no current list of the reasons. 
+
+### In order to implement the "until target/deficient goals met" strategies: Are the target & deficient criteria re-evaluated after every treatment application in a single year? Or are they evaluated only one time, before any feasible treatments are applied?
+
+They are checked after the application of each treatment.  A difference is applied to the Target/Deficient goals.
+
+### The "reasons" output is for "the reason each Treatment was selected for a given year". Does this mean that there needs to be both (a) the reason the selected treatment was selected and (b) the reasons each other treatment was not selected, per year per section?  
+
+The key for Reasons is Section, Treatment, and Budget.  So, for each specific combination of the three there will be a reason.  When something is Selected, the others get listed as Any/All Shadow which means another selected treatment is blocking the application of the specific combination.  This can happen in the same year or in subsequent years when the Time Before Any and/or Time Before all are non zero.
+
+#### For instance if the current network average for all sections is 88.9 and we are looking for a Target of 90 as a network average. The total area for all sections is 1,000,000 square meters. We apply one treatment to one section with 100 square meters.  The value before the treatment was 25.   The value after the treatment was 100.  The following calculations is made:
+
+#### Old value = 25 * 100 /1,000,000 
+#### Old value = 0.0025
+#### New value = 100 * 100 /1,000,000
+#### New value = 0.01
+#### Difference = 0.01 - 0.0025
+#### Difference = 0.0075
+
+#### New network average = 88.9 + 0.0075
+#### New network average = 88.9075
+
+#### We are not meeting our target, keep going.  If we met our target we stop (assuming no other targets).
+
+### Every attribute has a value-per-section-year sequence, presumably from roll-up. Sometimes the latest year for which roll-up has made values available is before the start year of the analysis. To derive the values at the start year, we apply (a) performance curves, (b) any committed projects, and/or (c) the designated passive treatment, each year, until we arrive at the start year. Is this an accurate description of "roll forward"?
+
+We roll forward attributes with performance curves.  To do so we need to know which performance curve to use. When evaluating which performance curve to use it is necessary to evaluate the criteria. Ideally, the attribute in the criteria will have a value for the year in question. If it does not, use the Most Recent Value (from the rollup). If it does not have a Most Recent Value, use the default.
+
+Currently, I don't believe the roll forward uses the no treatment consequences.  It should in the new code. It should also apply the no treatment consequences.
+
+### Are the "until goals met" spending strategies equivalent to "unlimited spending", except that they stop when the goals are met? Or is "until goals met" spending still limited by budget priorities, percentages, etc?
+
+### Can the jurisdiction criterion be blank? (If so, I assume it means all sections are included in the analysis.)
+
+### Are costs from committed projects during the roll-forward period allocated to the budget? or ignored?
