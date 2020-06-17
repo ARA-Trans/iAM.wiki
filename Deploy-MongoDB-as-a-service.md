@@ -1,13 +1,14 @@
 ## Installing Mongodb as a service (in a replica set mode) on the server
-* Download the msi file
+* Download the msi file from https://www.mongodb.com/try/download/community and download the (Current) version (not development or later)
 * Install mongodb, follow the instructions, but deselect `Install as a service` checkbox. We ll do it manually
-* Finish the installation. Do not install `Mongo compass`
-* Go to the path where MongoDb has been installed mostly under `C:\Program Files\MongoDB\Server\4.0`
+* Finish the installation. Do not install 'Mongo compass' _unless_ you intend to use that as your Mongo management UI
+* Go to the path where MongoDb has been installed mostly under 'C:\Program Files\MongoDB\Server\<version>'
 * In the above mentioned directory, create `log` folder and `data` folder
-* Create `data\db` folder under `C:\` drive. This is the default location of the database. It can be changed, but user has to give `--dbPath` command while creating the server.
+* Create the data path (example: 'C:\data\db').
+* Open the mongod.cfg and change the dbPath setting to the path created in the last step.  Also change the Path variable under systemLog to point to a location where the log file will be stored.
 * Open command prompt in admin mode and go to the path `C:\Program Files\MongoDB\Server\4.0\bin`
 * Now, run the following command - `mongod --logpath="C:\Program Files\MongoDB\Server\4.0\log\mongod.log" --install --serviceUser mongodb --replSet r1`
-* You can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "C:\Program Files\MongoDB\Server\4.0\bin\mongod.cfg" --serviceUser mongodb --servicePassword mypassword --replSet r1`
+* You can set up the config file and give it's path instead of passing `logPath` or `dbPath`. Example - `mongod --install --config "configurationFileLocation\mongod.cfg" --serviceUser mongodb --servicePassword mypassword --replSet r1`
 * After running the above command, you can check mongo service with `sc qc mongodb` utility
 * To stop the service use command `net stop mongodb`
 * To remove the service use command `mongod --remove`
