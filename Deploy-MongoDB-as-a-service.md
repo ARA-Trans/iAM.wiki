@@ -89,3 +89,11 @@ db.createUser(
 * Now, from another machine, which is not on the same network where MongoDB exists, open command shell
 * and navigate to `C:\Program Files\MongoDB\Server\4.0\bin>`
 * Now, enter the command `mongo -u <user_for_the_database> -p <password_to_access_database> 40.121.5.125:27017/<databaseName>`
+
+# Restoring an existing database to a new server:
+* Download the data to a folder called `dump` in the Mongo bin directory
+* Use the command `mongorestore` with no parameters to restore all data in the bin\dump directory
+* After restoring, delete the networks and scenarios collections.  These are pulled by the app from the SQL database.
+
+# Backing up the existing database(es) from a server:
+* Use the command `mongodump` with no parameters to create a backup of the data.  If no dump directory exists, it will be created in the bin folder
